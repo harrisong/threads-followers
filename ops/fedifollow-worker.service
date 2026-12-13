@@ -1,0 +1,15 @@
+[Unit]
+Description=FediFollow durable account and follow queue
+
+[Service]
+Type=simple
+WorkingDirectory=%h/threads-followers
+ExecStart=%h/threads-followers/.venv/bin/fedifollow --state %h/threads-followers/.fedifollow worker --interval 5
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGINT
+TimeoutStopSec=45
+UMask=0077
+
+[Install]
+WantedBy=default.target
